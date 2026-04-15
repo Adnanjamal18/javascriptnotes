@@ -503,11 +503,191 @@
 
 
 //!CSS
-const random = document.querySelector('.random');
-// console.log(random.style);
-// random.style.backgroundColor = 'blue';
-// random.style.color = 'white';
-// random.style.fontsize = '3rem';
-// random.style.textTranform = 'Capitalize';
-//? quick way
-random.classList.add("title")
+// const random = document.querySelector('.random');
+// // console.log(random.style);
+// // random.style.backgroundColor = 'blue';
+// // random.style.color = 'white';
+// // random.style.fontsize = '3rem';
+// // random.style.textTranform = 'Capitalize';
+// //? quick way
+// random.classList.add("title")
+
+//! EVENTS
+//!select element 
+//!addeventlistener()
+//!what event ,  what to do 
+// const btn = document.querySelector('.btn')
+// heading =document.querySelector('h2');
+
+// function changeColors(){
+//     let hasClass = heading.classList.contains('red')//? class list hass contain method thus we use it instead of is statement
+//       if (hasClass) {
+//         heading.classList.remove('red');
+//       } else{
+//         heading.classList.add('red');
+//       }
+      
+// }
+
+// btn.addEventListener('click',changeColors);
+
+//!click- fires after full action occours
+//!mousedown - buttn=on is pressed
+//!mouseup- button is released
+//!mouseenter - moved out of an element 
+//!mouseleave - moved out of an element 
+
+// const btn = document.querySelector('.btn')
+// const heading =document.querySelector('h1');
+// const list = document.querySelector('li')
+ 
+// btn.addEventListener('click',function(){
+//     console.log('you clickied me');
+// })
+// btn.addEventListener('mousedown',function(){
+//     console.log('down');
+// })
+// btn.addEventListener('mouseup',function(){
+//     console.log('up');
+// })
+// heading.addEventListener('mouseenter',function(){
+//     heading.classList.add('blue');
+// })
+// heading.addEventListener('mouseleave',function(){
+//     heading.classList.remove('blue');
+// })
+// list.addEventListener('mouseenter',function(){
+//     list.classList.add('btn')
+// })
+
+//!keypress
+//!keydown
+//!keyup
+
+// const nameinput1 = document.getElementById('name');
+// nameinput.addEventListener('keypress',function(){
+//     console.log('you pressed a key');
+// })
+// nameinput1.addEventListener('keydown',function(){
+//     console.log('you pressed a key');
+// })
+// nameinput1.addEventListener('keydown',function(){
+//     console.dir(nameinput1);
+//     console.log(nameinput1.value)
+// })
+
+
+//! !event object argument event
+//! info about truggered event
+//! event.type
+//! event,currentTarget 
+//! this.keyword 
+//! preventdefault()
+
+
+// const btn = document.querySelector('.btn')
+// const heading =document.querySelector('h1');
+// heading.addEventListener('click',function(){
+//     heading.classList.add('blue');
+// })
+
+//? what if we misspell so headings instead of heading in callback func
+// "heading =document.querySelector('h1');
+// headings.addEventListener('click',function(){
+//     heading.classList.add('blue');" so how can we get our event object to alwas alwas select the element that has the event listener attached to it
+//? so in this case we are gonna be selecting heading but when we are gonna add click event lets say to a button we alwasy always are gonna select that particular elment from our callback function and same would happen 
+//? if we would use function refrence
+
+// const btn = document.querySelector('.btn')
+// const heading =document.querySelector('h1');
+// const link = document.getElementById('link')
+// heading.addEventListener('click',function(e){
+//    // console.log(e.currentTarget)
+//     console.log(this)
+//     heading.classList.add('blue');
+// })
+// btn.addEventListener('click',function(e){
+//     e.currentTarget.classList.add('blue');
+//     console.log(e.type)
+//     console.log(this)
+// })
+//? another wayn to listen to a even opr select ir we use this key word
+
+// function somefuction(e){
+// e.preventDefault();
+// }
+// link.addEventListener('click',somefuction)
+
+//!current target alwas refers to the element to which the ebent handler has been attached to 
+//!target identifies the element on which the event is occoured
+
+// const btns = document.querySelectorAll('.btn')
+// btns.forEach(function(btn){
+//     btn.addEventListener('click',function(e){
+//     // console.log(e.currentTarget)
+//     // e.currentTarget.style.color= 'green';
+//     // current target selects the whole element to which handler is attached to
+//    console.log('target',e.target);
+//    console.log('current target', e.currentTarget);
+//    e.target.style.color= 'green';
+// })
+// })
+
+
+//!event propagation- order the events are fired up
+//!event bubling - clicked element firstr then bubbles up default 
+//!event capturing - fires at the root and fires untill reaches target
+// const container = document.querySelector('.container')
+// const list = document.querySelector('.list-items');
+
+// function showbubbling(e){
+//     console.log('current target',e.currentTarget);
+//     console.log('target',e.target);
+// }
+// function stopPropagation (e){
+//     e.stopPropagation();
+// }
+// list.addEventListener('click',stopPropagation,{capture:true})
+// container.addEventListener('click',showbubbling,{capture:true})
+// document.addEventListener('click',showbubbling,{capture:true})
+// window.addEventListener('click',showbubbling,{capture:true})
+//?bubbling is happening by default is is going to ragister all the way up to the window how ever we can stop this via stoppropagation
+//?we will still get the bubbling if we tap somewhere other than just link text coz we stilll are listening t event
+
+//!submit event listener
+//!prevent default
+//!how to get a value
+// const form = document.getElementById('form');
+// const name = document.getElementById('name');
+// const password = document.getElementById('password');
+
+// form.addEventListener('submit',function(e){
+//     e.preventDefault()
+//   console.log('form submitted')
+//   console.log(name.value)
+//   console.log(password.value)
+// })
+
+//! web storage api - provided by browser
+//! session storage , local storage
+//! seritem , getitem, removeitem , clear
+
+// localStorage.setItem('name','john');
+// sessionStorage.setItem('friend','peter');
+// sessionStorage.setItem('address','street 123');
+// sessionStorage.setItem('job','developer');
+
+// const name = localStorage.getItem('name')
+// console.log(name)
+// localStorage.removeItem('name');
+// const anothername = localStorage.getItem('name');
+// console.log(anothername)
+// localStorage.clear();
+
+//json.stringify(), json.parse()
+const friends = ['john','peter','bob']
+localStorage.setItem('friends',JSON.stringify(friends))
+const values = JSON.parse( localStorage.getItem('friends'));
+
+console.log(values[0])
+
